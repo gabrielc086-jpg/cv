@@ -1,0 +1,113 @@
+---
+import '../styles/global.css';
+
+interface Props {
+  title?: string;
+  description?: string;
+}
+
+const {
+  title = 'Juan Gabriel Chavez Lopez | Currículum Vitae',
+  description = 'Currículum Vitae de Juan Gabriel Chavez Lopez, Ingeniero Electrónico especialista en Redes de Telecomunicaciones, Core IP/MPLS y Automatización.',
+} = Astro.props;
+
+const siteUrl = Astro.site ?? new URL('https://gabrielc086-jpg.github.io');
+const basePath = import.meta.env.BASE_URL.endsWith('/')
+  ? import.meta.env.BASE_URL
+  : `${import.meta.env.BASE_URL}/`;
+const canonical = new URL(basePath, siteUrl).href;
+---
+
+<!doctype html>
+<html lang="es" class="scroll-smooth">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <meta name="author" content="Juan Gabriel Chavez Lopez" />
+    <meta name="theme-color" content="#183059" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:type" content="profile" />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:locale" content="es_BO" />
+    <meta name="twitter:card" content="summary" />
+    <link rel="canonical" href={canonical} />
+    <link
+      rel="icon"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23183059'/%3E%3Ctext x='32' y='42' text-anchor='middle' font-family='Arial,Helvetica,sans-serif' font-size='26' font-weight='700' fill='%23ffffff'%3EJC%3C/text%3E%3C/svg%3E"
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+  <body id="top">
+    <slot />
+
+    <script>
+      const root = document.documentElement;
+      root.classList.add('js');
+
+      const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      const revealEls = Array.from(document.querySelectorAll<HTMLElement>('[data-reveal]'));
+
+      if (reduceMotion || !('IntersectionObserver' in window)) {
+        revealEls.forEach((el) => el.classList.add('is-visible'));
+      } else {
+        const revealObserver = new IntersectionObserver(
+          (entries, observer) => {
+            entries.forEach((entry) => {
+              if (entry.isIntersecting) {
+                entry.target.classList.add('is-visible');
+                observer.unobserve(entry.target);
+              }
+            });
+          },
+          { rootMargin: '0px 0px -6% 0px', threshold: 0.05 },
+        );
+        revealEls.forEach((el) => revealObserver.observe(el));
+      }
+
+      document.querySelectorAll<HTMLElement>('[data-print]').forEach((button) => {
+        button.addEventListener('click', () => window.print());
+      });
+
+      // Scroll spy: resalta la sección visible en la navegación.
+      const navLinks = Array.from(document.querySelectorAll<HTMLAnchorElement>('[data-nav-link]'));
+      const targets = navLinks
+        .map((link) => {
+          const hash = link.getAttribute('href') ?? '';
+          if (!hash.startsWith('#')) return null;
+          const id = hash.slice(1);
+          const section = document.getElementById(id);
+          return section ? { id, link, section } : null;
+        })
+        .filter((item): item is { id: string; link: HTMLAnchorElement; section: HTMLElement } => item !== null);
+
+      const uniqueTargets = Array.from(new Map(targets.map((t) => [t.id, t])).values());
+
+      if (uniqueTargets.length && 'IntersectionObserver' in window) {
+        const setActive = (id: string) => {
+          navLinks.forEach((link) => {
+            link.classList.toggle('is-active', link.getAttribute('href') === `#${id}`);
+          });
+        };
+
+        const spyObserver = new IntersectionObserver(
+          (entries) => {
+            entries.forEach((entry) => {
+              if (entry.isIntersecting) setActive(entry.target.id);
+            });
+          },
+          { rootMargin: '-35% 0px -55% 0px', threshold: 0 },
+        );
+
+        uniqueTargets.forEach(({ section }) => spyObserver.observe(section));
+      }
+    </script>
+  </body>
+</html>

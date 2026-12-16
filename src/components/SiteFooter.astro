@@ -1,0 +1,16 @@
+---
+import Icon from './Icon.astro';
+import { cv } from '../data/cv';
+---
+
+<footer class="site-footer no-print">
+  <a href="#top" class="footer__top">
+    <Icon name="arrow-up" class="footer__top-icon" />
+    Volver arriba
+  </a>
+  <p class="footer__copy">
+    {cv.name}
+    <span aria-hidden="true">·</span>
+    Currículum Vitae
+  </p>
+</footer>

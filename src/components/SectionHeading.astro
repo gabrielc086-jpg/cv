@@ -1,0 +1,19 @@
+---
+import Icon from './Icon.astro';
+
+interface Props {
+  icon: string;
+  title: string;
+  headingId?: string;
+}
+
+const { icon, title, headingId } = Astro.props;
+---
+
+<div class="section-heading">
+  <span class="section-heading__icon" aria-hidden="true">
+    <Icon name={icon} class="icon icon--md" />
+  </span>
+  <h2 id={headingId} class="section-heading__title">{title}</h2>
+  <span class="section-heading__line" aria-hidden="true"></span>
+</div>

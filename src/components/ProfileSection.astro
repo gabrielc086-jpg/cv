@@ -1,0 +1,10 @@
+---
+import Icon from './Icon.astro';
+import SectionHeading from './SectionHeading.astro';
+import { cv } from '../data/cv';
+---
+
+<section id="perfil" class="cv-section" aria-labelledby="perfil-title" data-reveal>
+  <SectionHeading icon="user" title="Perfil Profesional" headingId="perfil-title" />
+  <p class="profile-text">{cv.profile}</p>
+</section>

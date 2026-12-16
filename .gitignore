@@ -1,0 +1,16 @@
+# dependencias y salida de Astro
+node_modules/
+dist/
+.astro/
+
+# archivos locales
+.env
+.env.local
+.DS_Store
+Thumbs.db
+
+# respaldos de archivos originales (no se publican)
+_respaldo/
+
+# PDF anterior: no debe subirse al repositorio
+Curriculum_Vitae_Dos_Hojas-v2.pdf

@@ -1,0 +1,35 @@
+---
+import Icon from './Icon.astro';
+import SectionHeading from './SectionHeading.astro';
+import { cv } from '../data/cv';
+---
+
+<section id="proyectos" class="cv-section" aria-labelledby="proyectos-title" data-reveal>
+  <SectionHeading icon="rocket" title="Proyectos Destacados" headingId="proyectos-title" />
+
+  {
+    cv.projects.map((project) => (
+      <article class="project-card">
+        <div class="project-card__top">
+          <span class="project-card__icon" aria-hidden="true">
+            <Icon name="globe" class="icon icon--md" />
+          </span>
+          <div class="project-card__heading">
+            <span class="project-card__eyebrow">Proyecto destacado</span>
+            <h3 class="project-card__title">
+              {project.title} <span class="project-card__company">({project.company})</span>
+            </h3>
+          </div>
+        </div>
+
+        <p class="project-card__desc">{project.description}</p>
+
+        <ul class="project-card__highlights" role="list" aria-label="Aspectos destacados del proyecto">
+          {project.highlights.map((item) => (
+            <li>{item}</li>
+          ))}
+        </ul>
+      </article>
+    ))
+  }
+</section>

@@ -1,0 +1,47 @@
+---
+import Icon from './Icon.astro';
+import SectionHeading from './SectionHeading.astro';
+import { cv } from '../data/cv';
+---
+
+<section id="experiencia" class="cv-section" aria-labelledby="experiencia-title" data-reveal>
+  <SectionHeading icon="briefcase" title="Experiencia Profesional" headingId="experiencia-title" />
+
+  <ol class="timeline" role="list">
+    {
+      cv.experience.map((job) => (
+        <li class="timeline__item">
+          <div class="job__head">
+            <div class="job__heading">
+              <h3 class="job__title">{job.title}</h3>
+              <p class="job__company">{job.company}</p>
+            </div>
+            {'period' in job && job.period && (
+              <span class="date-pill">
+                <Icon name="calendar" class="date-pill__icon" />
+                {job.period}
+              </span>
+            )}
+          </div>
+
+          <p class="job__meta">
+            <Icon name="location" class="job__meta-icon" />
+            <span>{job.location}</span>
+            {'context' in job && job.context && (
+              <>
+                <span class="job__meta-sep" aria-hidden="true">•</span>
+                <span>{job.context}</span>
+              </>
+            )}
+          </p>
+
+          <ul class="job__bullets" role="list">
+            {job.bullets.map((bullet) => (
+              <li>{bullet}</li>
+            ))}
+          </ul>
+        </li>
+      ))
+    }
+  </ol>
+</section>

@@ -1,0 +1,32 @@
+---
+import Icon from './Icon.astro';
+import SectionHeading from './SectionHeading.astro';
+import { cv } from '../data/cv';
+---
+
+<section id="formacion" class="cv-section" aria-labelledby="formacion-title" data-reveal>
+  <SectionHeading icon="academic" title="Formación Académica" headingId="formacion-title" />
+
+  <div class="edu-grid">
+    {
+      cv.education.map((item) => (
+        <article class="edu-card">
+          <span class="edu-card__icon" aria-hidden="true">
+            <Icon name="academic" class="icon icon--md" />
+          </span>
+          <div>
+            <h3 class="edu-card__title">{item.title}</h3>
+            <p class="edu-card__meta">
+              <Icon name="location" class="edu-card__meta-icon" />
+              <span>
+                {item.institution}
+                <span class="edu-card__sep" aria-hidden="true">•</span>
+                {item.location}
+              </span>
+            </p>
+          </div>
+        </article>
+      ))
+    }
+  </div>
+</section>

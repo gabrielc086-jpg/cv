@@ -1,0 +1,70 @@
+---
+import Icon from './Icon.astro';
+import { cv } from '../data/cv';
+
+const base = import.meta.env.BASE_URL.endsWith('/')
+  ? import.meta.env.BASE_URL
+  : `${import.meta.env.BASE_URL}/`;
+---
+
+<section class="hero no-print" aria-labelledby="nombre">
+  <div class="hero__glow hero__glow--one" aria-hidden="true"></div>
+  <div class="hero__glow hero__glow--two" aria-hidden="true"></div>
+  <div class="hero__pattern" aria-hidden="true"></div>
+
+  <div class="hero__grid">
+    <div class="hero__content">
+      <p class="hero__eyebrow">
+        <Icon name="location" class="hero__eyebrow-icon" />
+        {cv.location}
+      </p>
+
+      <h1 id="nombre" class="hero__name">Juan Gabriel<br class="hero__break" /> Chavez Lopez</h1>
+
+      <p class="hero__role">
+        <strong>{cv.role}</strong>
+        <span class="hero__divider" aria-hidden="true">|</span>
+        {cv.specialty}
+      </p>
+
+      <ul class="hero__contacts" role="list">
+        <li>
+          <a href={`mailto:${cv.email}`} class="hero__contact">
+            <Icon name="mail" class="hero__contact-icon" />
+            <span>{cv.email}</span>
+          </a>
+        </li>
+        <li>
+          <a href={cv.github.url} class="hero__contact" target="_blank" rel="noopener noreferrer">
+            <Icon name="github" class="hero__contact-icon" />
+            <span>github.com/{cv.github.username}</span>
+          </a>
+        </li>
+      </ul>
+
+      <div class="hero__cta">
+        <a href={`${base}${cv.pdfFile}`} download={cv.pdfFile} class="hero__btn hero__btn--light">
+          <Icon name="download" class="btn__icon" />
+          Descargar CV
+        </a>
+        <a href="#experiencia" class="hero__btn hero__btn--outline">
+          Ver experiencia
+          <Icon name="arrow-down" class="btn__icon" />
+        </a>
+      </div>
+    </div>
+
+    <div class="hero__media">
+      <div class="hero__photo-wrap">
+        <img
+          src={`${base}foto.jpg`}
+          width="480"
+          height="667"
+          alt="Foto de Juan Gabriel Chavez Lopez"
+          class="hero__photo"
+          fetchpriority="high"
+        />
+      </div>
+    </div>
+  </div>
+</section>

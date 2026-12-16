@@ -1,0 +1,49 @@
+---
+import Icon from './Icon.astro';
+import SectionHeading from './SectionHeading.astro';
+import { cv } from '../data/cv';
+---
+
+<section id="idiomas" class="cv-section" aria-labelledby="idiomas-title" data-reveal>
+  <SectionHeading
+    icon="globe"
+    title="Idiomas y Certificaciones en Curso"
+    headingId="idiomas-title"
+  />
+
+  <div class="lang-grid">
+    <article class="lang-card">
+      <div class="lang-card__head">
+        <span class="lang-card__icon" aria-hidden="true">
+          <Icon name="globe" class="icon icon--md" />
+        </span>
+        <h3 class="lang-card__title">Idiomas</h3>
+      </div>
+
+      <ul class="lang-list" role="list">
+        {
+          cv.languages.map((language) => (
+            <li>
+              <div class="lang-item__row">
+                <span class="lang-name">{language.name}</span>
+                <span class="lang-badge">{language.level}</span>
+              </div>
+              {language.description && <p class="lang-desc">{language.description}</p>}
+            </li>
+          ))
+        }
+      </ul>
+    </article>
+
+    <article class="lang-card">
+      <div class="lang-card__head">
+        <span class="lang-card__icon" aria-hidden="true">
+          <Icon name="sparkles" class="icon icon--md" />
+        </span>
+        <h3 class="lang-card__title">Formación Continua</h3>
+      </div>
+
+      <p class="lang-continuous">{cv.continuousEducation}</p>
+    </article>
+  </div>
+</section>

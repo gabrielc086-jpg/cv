@@ -1,0 +1,26 @@
+---
+import SectionHeading from './SectionHeading.astro';
+import { cv } from '../data/cv';
+---
+
+<section id="competencias" class="cv-section" aria-labelledby="competencias-title" data-reveal>
+  <SectionHeading icon="cpu" title="Competencias Técnicas y Herramientas" headingId="competencias-title" />
+
+  <div class="skills-grid">
+    {
+      cv.skills.map((group) => (
+        <article class="skill-card">
+          <div class="skill-card__head">
+            <span class="skill-card__dot" aria-hidden="true"></span>
+            <h3 class="skill-card__title">{group.title}</h3>
+          </div>
+          <ul class="skill-card__items" role="list">
+            {group.items.map((item) => (
+              <li class="skill-chip">{item}</li>
+            ))}
+          </ul>
+        </article>
+      ))
+    }
+  </div>
+</section>
