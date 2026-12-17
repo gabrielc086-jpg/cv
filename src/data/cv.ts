@@ -18,7 +18,7 @@ export interface EducationItem {
   location: string;
 }
 
-const whatsappNumber = '59113590941';
+const whatsappNumber = '59173590941';
 const whatsappMessage = 'Hola, vi tu CV y quiero tener una reunión contigo';
 
 export const whatsappUrl = `https://wa.me/${whatsappNumber}?text=${encodeURIComponent(whatsappMessage)}`;
@@ -32,8 +32,8 @@ export const cv = {
   location: 'La Paz, Bolivia',
   email: 'gabrielc086@gmail.com',
   phone: {
-    display: '+591 13590941',
-    href: 'tel:+59113590941',
+    display: '+591 73590941',
+    href: 'tel:+59173590941',
   },
   whatsapp: {
     number: whatsappNumber,
