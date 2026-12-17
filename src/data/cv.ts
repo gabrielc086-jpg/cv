@@ -18,6 +18,11 @@ export interface EducationItem {
   location: string;
 }
 
+const whatsappNumber = '59113590941';
+const whatsappMessage = 'Hola, vi tu CV y quiero tener una reunión contigo';
+
+export const whatsappUrl = `https://wa.me/${whatsappNumber}?text=${encodeURIComponent(whatsappMessage)}`;
+
 export const cv = {
   name: 'Juan Gabriel Chavez Lopez',
   displayName: 'JUAN GABRIEL CHAVEZ LOPEZ',
@@ -26,6 +31,15 @@ export const cv = {
     'Especialista en Redes de Telecomunicaciones, Core IP/MPLS y Automatización',
   location: 'La Paz, Bolivia',
   email: 'gabrielc086@gmail.com',
+  phone: {
+    display: '+591 13590941',
+    href: 'tel:+59113590941',
+  },
+  whatsapp: {
+    number: whatsappNumber,
+    message: whatsappMessage,
+    url: whatsappUrl,
+  },
   github: {
     username: 'gabrielc086-jpg',
     url: 'https://github.com/gabrielc086-jpg',

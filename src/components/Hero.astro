@@ -35,6 +35,12 @@ const base = import.meta.env.BASE_URL.endsWith('/')
           </a>
         </li>
         <li>
+          <a href={cv.phone.href} class="hero__contact">
+            <Icon name="phone" class="hero__contact-icon" />
+            <span>{cv.phone.display}</span>
+          </a>
+        </li>
+        <li>
           <a href={cv.github.url} class="hero__contact" target="_blank" rel="noopener noreferrer">
             <Icon name="github" class="hero__contact-icon" />
             <span>github.com/{cv.github.username}</span>

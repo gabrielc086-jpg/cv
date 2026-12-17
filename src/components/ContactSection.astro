@@ -1,0 +1,28 @@
+---
+import Icon from './Icon.astro';
+import SectionHeading from './SectionHeading.astro';
+import { cv } from '../data/cv';
+---
+
+<section id="telefono" class="cv-section contact-section" aria-labelledby="telefono-title" data-reveal>
+  <SectionHeading icon="phone" title="Teléfono" headingId="telefono-title" />
+
+  <div class="contact-card">
+    <div class="contact-card__info">
+      <p class="contact-card__label">Teléfono / WhatsApp</p>
+      <a href={cv.phone.href} class="contact-card__number">{cv.phone.display}</a>
+      <p class="contact-card__desc">Escríbeme directamente por WhatsApp para coordinar una reunión.</p>
+    </div>
+
+    <a
+      href={cv.whatsapp.url}
+      class="whatsapp-btn"
+      target="_blank"
+      rel="noopener noreferrer"
+      aria-label="Abrir WhatsApp con el mensaje: Hola, vi tu CV y quiero tener una reunión contigo"
+    >
+      <Icon name="whatsapp" class="whatsapp-btn__icon" />
+      <span>Escribir por WhatsApp</span>
+    </a>
+  </div>
+</section>
